@@ -1,0 +1,26 @@
+name: Concurrency Test
+
+on:
+  workflow_dispatch: {}  # bisa dijalankan manual dari GitHub
+
+jobs:
+  test_concurrency:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        WORKER_INDEX: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+                       10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+    steps:
+      - name: Tampilkan info worker dan waktu mulai
+        run: |
+          echo "Worker ${{ matrix.WORKER_INDEX }} START at $(date)"
+
+      - name: Sleep 120 detik (biar kelihatan di UI)
+        run: |
+          sleep 120
+
+      - name: Tampilkan waktu selesai
+        run: |
+          echo "Worker ${{ matrix.WORKER_INDEX }} END at $(date)"
